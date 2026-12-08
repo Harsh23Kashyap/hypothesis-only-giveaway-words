@@ -1,0 +1,3 @@
+{"step": "fitted", "cohort": 6500, "s": 118.4}
+{"step": "retrain_giveaway", "acc": 0.6310769230769231, "s": 261.3}
+{"step": "retrain_control", "acc": 0.6596923076923077, "s": 385.4}

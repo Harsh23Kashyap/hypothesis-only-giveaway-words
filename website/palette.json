@@ -1,0 +1,124 @@
+{
+ "pairs": [
+  {
+   "name": "light body text on page",
+   "fg": "#23261c",
+   "bg": "#f6f5ef",
+   "kind": "text"
+  },
+  {
+   "name": "light body text on panel",
+   "fg": "#23261c",
+   "bg": "#ecebe2",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on page",
+   "fg": "#555a48",
+   "bg": "#f6f5ef",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on panel",
+   "fg": "#555a48",
+   "bg": "#ecebe2",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text and links on page",
+   "fg": "#5a6b2e",
+   "bg": "#f6f5ef",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text on panel",
+   "fg": "#5a6b2e",
+   "bg": "#ecebe2",
+   "kind": "text"
+  },
+  {
+   "name": "light button label on accent",
+   "fg": "#f6f5ef",
+   "bg": "#5a6b2e",
+   "kind": "text"
+  },
+  {
+   "name": "light strike line and highlighted bar",
+   "fg": "#5a6b2e",
+   "bg": "#f6f5ef",
+   "kind": "ui"
+  },
+  {
+   "name": "light neutral chart bars",
+   "fg": "#7d806e",
+   "bg": "#f6f5ef",
+   "kind": "ui"
+  },
+  {
+   "name": "light control borders",
+   "fg": "#555a48",
+   "bg": "#f6f5ef",
+   "kind": "ui"
+  },
+  {
+   "name": "dark body text on page",
+   "fg": "#e9e8de",
+   "bg": "#1b1d17",
+   "kind": "text"
+  },
+  {
+   "name": "dark body text on panel",
+   "fg": "#e9e8de",
+   "bg": "#25281f",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on page",
+   "fg": "#b3b4a3",
+   "bg": "#1b1d17",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on panel",
+   "fg": "#b3b4a3",
+   "bg": "#25281f",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text and links on page",
+   "fg": "#b4c47e",
+   "bg": "#1b1d17",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text on panel",
+   "fg": "#b4c47e",
+   "bg": "#25281f",
+   "kind": "text"
+  },
+  {
+   "name": "dark button label on accent",
+   "fg": "#1b1d17",
+   "bg": "#b4c47e",
+   "kind": "text"
+  },
+  {
+   "name": "dark strike line and highlighted bar",
+   "fg": "#b4c47e",
+   "bg": "#1b1d17",
+   "kind": "ui"
+  },
+  {
+   "name": "dark neutral chart bars",
+   "fg": "#8b8e7b",
+   "bg": "#1b1d17",
+   "kind": "ui"
+  },
+  {
+   "name": "dark control borders",
+   "fg": "#b3b4a3",
+   "bg": "#1b1d17",
+   "kind": "ui"
+  }
+ ]
+}

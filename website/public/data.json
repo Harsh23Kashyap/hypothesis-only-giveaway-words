@@ -1,0 +1,454 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 6,500 SNLI test hypotheses, a hypothesis-only bag-of-words classifier scored 59.66% (3,878 of 6,500) with 50 give-away words deleted and 65.55% (4,261 of 6,500) with 50 frequency-matched control words deleted.",
+   "display_values": [
+    "6,500",
+    "59.66",
+    "3,878",
+    "65.55",
+    "4,261",
+    "50"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The paired difference is 5.89 percentage points (95% interval 4.93 to 6.86), from 716 against 333 discordant rows (1,049 in all), exact McNemar p = 8.2e-33.",
+   "display_values": [
+    "5.89",
+    "4.93",
+    "6.86",
+    "716",
+    "333",
+    "1,049",
+    "8.2e-33",
+    "95"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The sealed target was a difference of at least 2.0 points with p below 0.05; it was met and the interval excludes 2.0.",
+   "display_values": [
+    "2.0",
+    "0.05"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Unmasked accuracy on the same rows was 66.18% (4,302 of 6,500) against a cohort majority rate of 33.97% (2,208 of 6,500), 32.22 points (2,094 of 6,500 rows) above majority.",
+   "display_values": [
+    "66.18",
+    "4,302",
+    "33.97",
+    "2,208",
+    "32.22",
+    "2,094"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Deleting the give-away list cost 6.52 points against unmasked (424 of 6,500 rows), about 20% of the margin above majority; deleting the control list cost 0.63 points (41 of 6,500 rows).",
+   "display_values": [
+    "6.52",
+    "424",
+    "20",
+    "0.63",
+    "41"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The give-away list touched 2,286 rows and the control list 2,470.",
+   "display_values": [
+    "2,286",
+    "2,470"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Of 793 rows whose prediction changed under the give-away deletion, 732 (0.923) had an unmasked prediction equal to the majority train label of a deleted word.",
+   "display_values": [
+    "793",
+    "732",
+    "0.923"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Refit on train with each list deleted, the model scored 63.11% (4,102 of 6,500) without the give-away words and 65.97% (4,288 of 6,500) without the control words, a gap of 2.86 points with no planned interval or test.",
+   "display_values": [
+    "63.11",
+    "4,102",
+    "65.97",
+    "4,288",
+    "2.86"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On SNLI dev the baseline matched the paper's majority rate of 33.82% (3,329 of 9,842) and all 30 printed Figure 3 words (30 of 30); its hypothesis-only accuracy was 67.27% (6,621 of 9,842) against 69.17 for the paper's InferSent model.",
+   "display_values": [
+    "33.82",
+    "3,329",
+    "9,842",
+    "30",
+    "67.27",
+    "6,621",
+    "69.17",
+    "3"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A validator that does not import the run code passed 22 of 22 checks and rejected 5 of 5 planted corruptions.",
+   "display_values": [
+    "22",
+    "5"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A clean rerun into a new directory matched the first run on 21 of 21 compared fields.",
+   "display_values": [
+    "21"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Limits: one dataset, one classifier family, one list size of 50, and an interval that treats rows as independent although SNLI has about three hypotheses per premise.",
+   "display_values": [
+    "50",
+    "3"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "Unrun: a premise-clustered interval, list sizes other than 50, InferSent with GloVe, and the paper's other nine datasets.",
+   "display_values": [
+    "50",
+    "9"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "For the 30 SNLI words printed in the paper's Figure 3, our SNLI dev counts and p(l given w) values (10 words for each of 3 labels) are listed per word in the baseline record; 12 of the 30 words are also in the 50-word give-away list chosen from train.",
+   "display_values": [
+    "30",
+    "10",
+    "3",
+    "12",
+    "50",
+    "20",
+    "0.90",
+    "12",
+    "0.83",
+    "10",
+    "8",
+    "0.88",
+    "7",
+    "0.86",
+    "5",
+    "1.00",
+    "44",
+    "0.93",
+    "24",
+    "23",
+    "0.85",
+    "17",
+    "0.82",
+    "16",
+    "0.81",
+    "15",
+    "0.87",
+    "108",
+    "53",
+    "52",
+    "50",
+    "49",
+    "0.84",
+    "43",
+    "0.91",
+    "31",
+    "28",
+    "0.95"
+   ]
+  }
+ ],
+ "sources": {
+  "results/extension/run-1/primary.json": "7c3557f70aa7970a91ab235f2c4bc79f01a9fa21721b4b69dae579588ad359b7",
+  "results/baseline/baseline.json": "99fb6024fd589c2b2caa0e9e14c0f246e35463c02734cfe920d225427fa2ad95"
+ },
+ "test_rows": 6500,
+ "accuracy_test": {
+  "acc_unmasked": 0.6618461538461539,
+  "acc_a": 0.6555384615384615,
+  "acc_b": 0.5966153846153847,
+  "majority_acc_cohort": 0.3396923076923077
+ },
+ "giveaway_words": [
+  "to",
+  "for",
+  "There",
+  "outside",
+  "near",
+  "eating",
+  "sleeping",
+  "outdoors",
+  "inside",
+  "waiting",
+  "swimming",
+  "about",
+  "going",
+  "something",
+  "work",
+  "trying",
+  "friends",
+  "he",
+  "they",
+  "after",
+  "cat",
+  "ready",
+  "no",
+  "get",
+  "alone",
+  "bed",
+  "driving",
+  "Nobody",
+  "couch",
+  "just",
+  "party",
+  "asleep",
+  "mother",
+  "animal",
+  "new",
+  "she",
+  "laying",
+  "time",
+  "tall",
+  "big",
+  "competition",
+  "friend",
+  "practicing",
+  "this",
+  "because",
+  "show",
+  "son",
+  "empty",
+  "eats",
+  "father"
+ ],
+ "control_words": [
+  "of",
+  "girl",
+  "dog",
+  "wearing",
+  "girls",
+  "white",
+  "out",
+  "bike",
+  "building",
+  "into",
+  "talking",
+  "around",
+  "player",
+  "baby",
+  "guy",
+  "over",
+  "soccer",
+  "table",
+  "walks",
+  "football",
+  "grass",
+  "were",
+  "Men",
+  "workers",
+  "Four",
+  "female",
+  "carrying",
+  "lake",
+  "stage",
+  "rock",
+  "mountain",
+  "Children",
+  "tennis",
+  "Man",
+  "top",
+  "guys",
+  "phone",
+  "skateboard",
+  "One",
+  "Asian",
+  "head",
+  "takes",
+  "motorcycle",
+  "fishing",
+  "photo",
+  "river",
+  "face",
+  "window",
+  "bikes",
+  "look"
+ ],
+ "figure3_dev": {
+  "entailment": [
+   {
+    "word": "instrument",
+    "count": 20,
+    "p": 0.9
+   },
+   {
+    "word": "touching",
+    "count": 12,
+    "p": 0.8333
+   },
+   {
+    "word": "least",
+    "count": 10,
+    "p": 0.9
+   },
+   {
+    "word": "Humans",
+    "count": 8,
+    "p": 0.875
+   },
+   {
+    "word": "transportation",
+    "count": 7,
+    "p": 0.8571
+   },
+   {
+    "word": "arts",
+    "count": 7,
+    "p": 0.8571
+   },
+   {
+    "word": "screen",
+    "count": 7,
+    "p": 0.8571
+   },
+   {
+    "word": "speaking",
+    "count": 7,
+    "p": 0.8571
+   },
+   {
+    "word": "activity",
+    "count": 7,
+    "p": 0.8571
+   },
+   {
+    "word": "opposing",
+    "count": 5,
+    "p": 1.0
+   }
+  ],
+  "neutral": [
+   {
+    "word": "tall",
+    "count": 44,
+    "p": 0.9318
+   },
+   {
+    "word": "competition",
+    "count": 24,
+    "p": 0.875
+   },
+   {
+    "word": "because",
+    "count": 23,
+    "p": 0.8261
+   },
+   {
+    "word": "birthday",
+    "count": 20,
+    "p": 0.85
+   },
+   {
+    "word": "mom",
+    "count": 17,
+    "p": 0.8235
+   },
+   {
+    "word": "win",
+    "count": 16,
+    "p": 0.875
+   },
+   {
+    "word": "got",
+    "count": 16,
+    "p": 0.8125
+   },
+   {
+    "word": "trip",
+    "count": 15,
+    "p": 0.9333
+   },
+   {
+    "word": "favorite",
+    "count": 15,
+    "p": 0.8667
+   },
+   {
+    "word": "been",
+    "count": 15,
+    "p": 0.8667
+   }
+  ],
+  "contradiction": [
+   {
+    "word": "sleeping",
+    "count": 108,
+    "p": 0.8796
+   },
+   {
+    "word": "driving",
+    "count": 53,
+    "p": 0.8113
+   },
+   {
+    "word": "Nobody",
+    "count": 52,
+    "p": 1.0
+   },
+   {
+    "word": "alone",
+    "count": 50,
+    "p": 0.9
+   },
+   {
+    "word": "cat",
+    "count": 49,
+    "p": 0.8367
+   },
+   {
+    "word": "asleep",
+    "count": 43,
+    "p": 0.907
+   },
+   {
+    "word": "no",
+    "count": 31,
+    "p": 0.8387
+   },
+   {
+    "word": "empty",
+    "count": 28,
+    "p": 0.9286
+   },
+   {
+    "word": "eats",
+    "count": 24,
+    "p": 0.8333
+   },
+   {
+    "word": "naked",
+    "count": 20,
+    "p": 0.95
+   }
+  ]
+ },
+ "data_sha256": "9359ab7d9c91692344f9ee47da1a5d666af1dcc41df1a1acd4d4301eee2bedf0"
+}

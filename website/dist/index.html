@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Give-away words in SNLI hypotheses</title>
+  <meta name="description" content="A reproduction of hypothesis-only baselines for natural language inference on SNLI, and a test of how much accuracy rides on 50 label-skewed words.">
+  <script type="module" crossorigin src="/hypothesis-only-giveaway-words/assets/main-BvtCoP79.js"></script>
+  <link rel="stylesheet" crossorigin href="/hypothesis-only-giveaway-words/assets/main-C0WxkX1f.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study of a hypothesis-only NLI paper</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs its data file to draw the chart and the word inspector.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="title">
+        <div class="lead-text">
+          <h1 id="title">How much of a hypothesis-only model's SNLI accuracy rides on a few give-away words?</h1>
+          <p>Poliak and colleagues showed in 2018 that a model which never sees the premise still beats the majority class on SNLI, because some hypothesis words lean hard toward one label. Their Figure 3 lists such words: <span class="w">Nobody</span>, <span class="w">sleeping</span>, <span class="w">tall</span>.</p>
+          <p class="finding">On 6,500 SNLI test hypotheses, our hypothesis-only classifier scored <strong>59.66%</strong> (3,878 of 6,500) with 50 give-away words deleted, against <strong>65.55%</strong> (4,261 of 6,500) with 50 frequency-matched control words deleted.</p>
+          <p>That is a paired difference of 5.89 points (95% interval 4.93 to 6.86). With nothing deleted it scored 66.18% (4,302 of 6,500); the majority label scores 33.97%.</p>
+        </div>
+        <aside class="example" aria-labelledby="example-title">
+          <h2 id="example-title">A saved example from Figure 3</h2>
+          <p class="example-word"><span class="w struck">Nobody</span></p>
+          <dl class="pair-list">
+            <dt>Leans toward</dt><dd>contradiction</dd>
+            <dt>Occurrences in SNLI dev hypotheses</dt><dd>52</dd>
+            <dt>p(contradiction given Nobody)</dt><dd>1.00</dd>
+            <dt>In our give-away list</dt><dd>yes, deleted from every test hypothesis that has it</dd>
+          </dl>
+          <p><a class="action" href="#inspector">Inspect a word</a></p>
+        </aside>
+      </section>
+
+      <section aria-labelledby="paper-title">
+        <h2 id="paper-title">The paper: hypothesis-only baselines (2018)</h2>
+        <p>Natural language inference asks whether a premise entails, contradicts or is neutral toward a hypothesis. The paper trains the same model on the hypothesis alone, across several NLI datasets. If it beats the majority class without the premise, the hypotheses themselves carry label cues left by the people who wrote them.</p>
+        <p>Method in plain terms: encode only the hypothesis, predict the label, compare with the majority rate. Then count, for each word, how often hypotheses containing it carry each label, written p(l given w).</p>
+        <h3>What we reproduced on SNLI dev</h3>
+        <p>On SNLI dev our baseline matched the paper's majority rate of 33.82% (3,329 of 9,842) and found all 30 printed Figure 3 words with the printed count (30 of 30). Our bag-of-words logistic regression scored 67.27% (6,621 of 9,842), against 69.17 for the paper's InferSent model. That model is different, so the accuracy gap is expected and is not a failed match.</p>
+      </section>
+
+      <section aria-labelledby="ext-title">
+        <h2 id="ext-title">Our extension on SNLI test: delete 50 words, then score</h2>
+        <p>We picked 50 frequent train words strongly tied to one label (the give-away list) and, for each, a word of similar train frequency with no strong label lean (the control list). Each list was deleted from the same 6,500 test hypotheses, and one model, fitted once on unmasked train hypotheses, scored both versions.</p>
+        <figure class="chart-figure">
+          <figcaption id="chart-cap">Accuracy on the same 6,500 SNLI test hypotheses, percent</figcaption>
+          <div id="chart" class="scroll-region" role="region" aria-labelledby="chart-cap" tabindex="0"></div>
+          <div class="playback">
+            <button id="play" type="button">Step through the bars</button>
+            <button id="pause" type="button">Pause</button>
+            <span id="playstate" aria-live="polite">paused</span>
+          </div>
+        </figure>
+        <p>The give-away deletion cost 6.52 points against unmasked (424 of 6,500 rows), about 20% of the margin above majority. The control deletion cost 0.63 points (41 of 6,500 rows). The two lists touched a similar number of rows: 2,286 and 2,470.</p>
+        <p>716 rows were right only with the control deletion and 333 only with the give-away deletion (1,049 discordant rows), exact McNemar p = 8.2e-33. The sealed target was a difference of at least 2.0 points with p below 0.05; it was met and the interval excludes 2.0.</p>
+        <p>Of 793 rows whose prediction changed under the give-away deletion, 732 (0.923) had an unmasked prediction equal to the majority train label of a deleted word.</p>
+        <h3>Refit on train with each list deleted (secondary)</h3>
+        <p>Refit with the give-away words removed from train, the model scored 63.11% (4,102 of 6,500); refit without the control words, 65.97% (4,288 of 6,500). The gap shrinks to 2.86 points, with no planned interval or test. Part of the signal comes back through other words.</p>
+        <h3>The two 50-word lists, chosen from train</h3>
+        <p>Give-away words are struck through, as they were in each test hypothesis.</p>
+        <div class="lists stack-grid">
+          <div><h4>Give-away list</h4><p id="giveaway-list" class="wordlist"></p></div>
+          <div><h4>Control list</h4><p id="control-list" class="wordlist"></p></div>
+        </div>
+      </section>
+
+      <section id="inspector" aria-labelledby="inspector-title" tabindex="-1">
+        <h2 id="inspector-title">Word inspector: Figure 3 words on SNLI dev</h2>
+        <p>Pick one of the 30 words the paper prints in Figure 3, compare it with a second, and download the pair as a word card. Counts and p(l given w) are from our SNLI dev run. 12 of the 30 words are also in the give-away list chosen from train.</p>
+        <div class="pickers">
+          <label for="word-a">Word</label>
+          <select id="word-a"></select>
+          <label for="word-b">Compare with</label>
+          <select id="word-b"></select>
+        </div>
+        <div class="cards stack-grid">
+          <article id="card-a" class="card" aria-live="polite"></article>
+          <article id="card-b" class="card" aria-live="polite"></article>
+        </div>
+        <p id="compare-note"></p>
+        <button id="export" type="button">Download word card (word-card.json)</button>
+        <p class="note">The card carries the data file's sha256 and the claim ids it rests on. <code>tools/check_export.py</code> checks a card against the data file.</p>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more-title">
+        <h2 id="more-title">Details</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>Data: SNLI 1.0, labelled rows only. Classifier: logistic regression on binary unigram and bigram counts of train hypotheses, a stand-in for the paper's InferSent model. Words are NLTK tokens; p(l given w) counts token occurrences. The test cohort is 6,500 rows sampled with a fixed seed before the test split was scored, and the protocol was sealed before the run.</p>
+        </details>
+        <details>
+          <summary>Limits and what was not run</summary>
+          <p>Limits: one dataset, one classifier family, one list size of 50, and an interval that treats rows as independent although SNLI has about three hypotheses per premise. The interval is therefore likely too narrow.</p>
+          <p>Unrun: a premise-clustered interval, list sizes other than 50, InferSent with GloVe, and the paper's other nine datasets.</p>
+          <p>The paper does not measure word deletion, so this result does not contradict it. It adds a number for this setup only.</p>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <p>A validator that does not import the run code passed 22 of 22 checks and rejected 5 of 5 planted corruptions. A clean rerun into a new directory matched the first run on 21 of 21 compared fields.</p>
+          <p id="provenance"></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Poliak, Naradowsky, Haldar, Rudinger and Van Durme, "Hypothesis Only Baselines in Natural Language Inference", *SEM 2018. <a href="https://aclanthology.org/S18-2023/">ACL Anthology</a>, open access.</li>
+            <li>SNLI 1.0, Bowman et al. (2015), <a href="https://huggingface.co/datasets/stanfordnlp/snli">Hugging Face export</a>, CC BY-SA 4.0.</li>
+            <li>The authors' code has no license file, so it was read but not copied; the method was written fresh.</li>
+            <li>No model-generated or scraped sentences are shown on this page, only single words, so no redaction was needed.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Hypothesis Only Baselines in Natural Language Inference" (Poliak et al., *SEM 2018); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/hypothesis-only-giveaway-words">Source and supplied research evidence</a></p></body>
+</html>

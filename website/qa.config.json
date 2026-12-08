@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["hyponly-word-inspector"],
+  "steps": [
+    {"name": "pick sleeping", "actions": [{"select": ["#word-a", "sleeping"]}], "expect": [{"text": ["#card-a", "sleeping"]}, {"text": ["#card-a", "108"]}, {"text": ["#card-a", "give-away list"]}]},
+    {"name": "compare with tall", "actions": [{"select": ["#word-b", "tall"]}], "expect": [{"text": ["#card-b", "neutral"]}, {"text": ["#compare-note", "contradiction"]}]},
+    {"name": "open methods", "actions": [{"click": ".disclosures summary"}], "expect": [{"visible": ".disclosures details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"select": ["#word-a", "Nobody"]}, {"select": ["#word-b", "birthday"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 6
+}

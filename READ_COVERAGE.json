@@ -1,0 +1,55 @@
+{
+  "paper": {
+    "title": "Hypothesis Only Baselines in Natural Language Inference",
+    "version": "*SEM 2018, ACL Anthology S18-2023 (arXiv 1805.01042v1)",
+    "url": "https://aclanthology.org/S18-2023.pdf",
+    "pdf_sha256": "b8a51ad4410502657ba24da870cd7803cfb882aa180180b7bd71851cc07f939c"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Motivation",
+    "3 Methodology",
+    "4 Datasets (4.1 Human Elicited, SNLI)",
+    "5 Results (Table 2)",
+    "6 Statistical Irregularities (6.1, 6.2, Figures 2 and 3)",
+    "6.5 Open Questions",
+    "8 Conclusion"
+  ],
+  "pages_total": 12,
+  "pages_read": 8,
+  "pages_skimmed": 4,
+  "figures_total": 7,
+  "figures_inspected": [
+    "Figure 1 (text caption only)",
+    "Table 1",
+    "Table 2",
+    "Figure 2 (rendered as an image, page 6)",
+    "Figure 3 (SNLI and MPE panels, text extraction)",
+    "Table 3 (skimmed, FN+, not reproduced)",
+    "Table 4 (skimmed, SPR, not reproduced)"
+  ],
+  "code": {
+    "repo": "https://github.com/azpoliak/hypothesis-only-NLI",
+    "commit": "b045230437b5ba74b9928ca2bac5e21ae57876b9",
+    "license": "none found",
+    "files_read": [
+      {"path": "README.md (lines 1 to 60 of 128)", "lines": 60},
+      {"path": "data/convert_snli.py", "lines": 30},
+      {"path": "data/get_data.sh (lines 1 to 20 of 75)", "lines": 20},
+      {"path": "src/util/plot-vocab.py", "lines": 227},
+      {"path": "src/util/plot-histos.py", "lines": 45}
+    ]
+  },
+  "excluded": [
+    {"path": "src/train.py, src/models.py, src/data.py, src/eval.py", "reason": "InferSent BiLSTM training path is not reproduced (Python 2.7, 840B GloVe, no license); a scikit-learn stand-in is used"},
+    {"path": "data/convert_*.py other than convert_snli.py", "reason": "only SNLI is in scope"},
+    {"path": "Sections 6.3, 6.4, 7 and pages 9 to 12 (references)", "reason": "skimmed; FN+, SPR and related work are not part of the reproduced result"}
+  ],
+  "open_questions": [
+    "Figure 2 has no legend in the PDF, so which colour is which SNLI label is not stated.",
+    "plot-vocab.py computes p(l given w) over dev-set hypotheses grouped by gold label after stripping '.' and '?'; whether Figure 3 used the same token cleanup and the dev split is inferred from the code comment, not stated in the paper.",
+    "Duplicate hypotheses: the code keys sentences by text, so Figure 2 counts unique hypotheses per label rather than rows."
+  ]
+}

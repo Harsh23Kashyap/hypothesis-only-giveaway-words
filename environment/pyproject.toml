@@ -1,0 +1,16 @@
+[project]
+name = "hypothesis-only-giveaway-words-env"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "numpy==2.3.5",
+  "pandas==2.3.3",
+  "pyarrow==22.0.0",
+  "scipy==1.16.3",
+  "scikit-learn==1.7.2",
+  "nltk==3.9.2",
+  "pytest==8.4.2",
+]
+
+[tool.uv]
+package = false

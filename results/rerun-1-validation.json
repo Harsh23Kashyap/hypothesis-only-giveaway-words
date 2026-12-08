@@ -1,0 +1,154 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/rerun-1/primary.json": "1d83ac7a1257e7d2d22e6a2a951b3ff56e713f4b9265dc47086cdadd030828ef",
+  "cache/datasets/snli-hf-cdb5c3d/train-00000-of-00001.parquet": "ef9a7b25d97390a62aeda7abe26aec8640600f50b818eaeb9107097d60ac6620",
+  "cache/datasets/snli-hf-cdb5c3d/test-00000-of-00001.parquet": "4696deda851c4d2385f26b58f2e13f9ed9f08ea7b42a3f4c2b97a9d08448878c"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sha256 train-00000-of-00001.parquet matches SOURCES.md",
+   "ok": true,
+   "detail": "ef9a7b25d97390a62aeda7abe26aec8640600f50b818eaeb9107097d60ac6620"
+  },
+  {
+   "name": "sha256 test-00000-of-00001.parquet matches SOURCES.md",
+   "ok": true,
+   "detail": "4696deda851c4d2385f26b58f2e13f9ed9f08ea7b42a3f4c2b97a9d08448878c"
+  },
+  {
+   "name": "filtered split sizes 549,367 train and 9,824 test",
+   "ok": true,
+   "detail": "549367, 9824 rows with a gold label; an all-digit premise or hypothesis occurs in 1 train and 0 test rows, so the protocol train count matches the gold-label filter alone"
+  },
+  {
+   "name": "n and cohort_n equal protocol 6500",
+   "ok": true,
+   "detail": "n=6500, cohort_n=6500"
+  },
+  {
+   "name": "seed and k equal protocol",
+   "ok": true,
+   "detail": "seed=20261206, k=50"
+  },
+  {
+   "name": "acc_a is an integer count over n",
+   "ok": true,
+   "detail": "acc_a*n=4261.000000"
+  },
+  {
+   "name": "acc_b is an integer count over n",
+   "ok": true,
+   "detail": "acc_b*n=3878.000000"
+  },
+  {
+   "name": "acc_unmasked is an integer count over n",
+   "ok": true,
+   "detail": "acc_unmasked*n=4302.000000"
+  },
+  {
+   "name": "majority_acc_cohort is an integer count over n",
+   "ok": true,
+   "detail": "majority_acc_cohort*n=2208.000000"
+  },
+  {
+   "name": "D = acc_a - acc_b = (a_only - b_only)/n",
+   "ok": true,
+   "detail": "acc_a-acc_b=0.058923076923, discordant=0.058923076923, diff=0.058923076923"
+  },
+  {
+   "name": "normal 95% interval of paired difference",
+   "ok": true,
+   "detail": "recomputed [0.049263, 0.068584] vs [0.04926164910038192, 0.06858450474577193] (population variance; sample variance differs by <1e-5)"
+  },
+  {
+   "name": "exact two-sided McNemar p",
+   "ok": true,
+   "detail": "recomputed 8.216208e-33 vs 8.216208e-33"
+  },
+  {
+   "name": "discordant floor 200 met",
+   "ok": true,
+   "detail": "1049 discordant rows"
+  },
+  {
+   "name": "mechanism share is a count over changed rows",
+   "ok": true,
+   "detail": "732.0000 of 793"
+  },
+  {
+   "name": "discordant counts within correct counts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "lists have 50 unique words each and are disjoint",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "give-away list equals recomputation (NLTK token counts; space-split cleaning does not reproduce it), same order",
+   "ok": true,
+   "detail": "first mismatch: None"
+  },
+  {
+   "name": "control list equals recomputation, same order",
+   "ok": true,
+   "detail": "first mismatch: None"
+  },
+  {
+   "name": "cohort majority rate equals recomputation",
+   "ok": true,
+   "detail": "recomputed 0.339692307692"
+  },
+  {
+   "name": "rows touched by give-away list equals recomputation",
+   "ok": true,
+   "detail": "recomputed 2286"
+  },
+  {
+   "name": "rows touched by control list equals recomputation",
+   "ok": true,
+   "detail": "recomputed 2470"
+  },
+  {
+   "name": "target rule: D >= 0.02 and p < 0.05 and interval excludes 0.02",
+   "ok": true,
+   "detail": "D=5.89 points"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap first two give-away words",
+   "rejected": true
+  },
+  {
+   "name": "score change: acc_b lowered by one row",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one control word replaced",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one cohort gold label of the majority class flipped",
+   "rejected": true
+  },
+  {
+   "name": "swap discordant counts a_only and b_only",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.058923076923076925,
+  "primary_endpoint_points": 5.8923,
+  "p_mcnemar": 8.216207893572121e-33,
+  "majority_acc_cohort": 0.3396923076923077,
+  "rows_touched_giveaway": 2286,
+  "rows_touched_control": 2470
+ },
+ "definition_note": "the first dry run counted p(l given w) over space-split tokens with . and ? deleted and reproduced neither list; NLTK token occurrence counts, which PROTOCOL.md names as the tokenizer, reproduce both lists in order. The token rule was chosen after seeing that mismatch",
+ "not_recomputed": "per-row predictions are not saved in primary.json, so acc_a, acc_b, acc_unmasked, mechanism share and the retrain accuracies are checked for internal consistency only and compared against the clean rerun, not refit here"
+}

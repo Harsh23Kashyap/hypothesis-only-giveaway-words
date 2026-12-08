@@ -1,0 +1,42 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked uv environment (environment/uv.lock, Python 3.13.14), no rebuild; python -B -I with PYTHONDONTWRITEBYTECODE=1 and PYTHONPYCACHEPREFIX in /tmp, so no bytecode is read or written in the package; new run directory",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=/tmp/nopyc-study276 python3 -m prt heavy -- ./environment/.venv/bin/python -B -I ./scripts/run_extension.py rerun-1"
+ ],
+ "inputs": {
+  "results/extension/run-1/primary.json": "7c3557f70aa7970a91ab235f2c4bc79f01a9fa21721b4b69dae579588ad359b7",
+  "results/extension/rerun-1/primary.json": "1d83ac7a1257e7d2d22e6a2a951b3ff56e713f4b9265dc47086cdadd030828ef"
+ },
+ "compared": [
+  "a_only",
+  "acc_a",
+  "acc_b",
+  "acc_unmasked",
+  "b_only",
+  "ci95",
+  "cohort_n",
+  "control_words",
+  "diff",
+  "giveaway_words",
+  "k",
+  "majority_acc_cohort",
+  "mechanism_changed",
+  "mechanism_share",
+  "n",
+  "p_mcnemar",
+  "rows_touched_control",
+  "rows_touched_giveaway",
+  "secondary.retrain_control",
+  "secondary.retrain_giveaway",
+  "seed"
+ ],
+ "excluded_fields": [
+  "seconds"
+ ],
+ "tolerances": {
+  "all compared fields": "exact equality (PROTOCOL.md rerun tolerance, same machine)"
+ },
+ "matched": true,
+ "differences": []
+}
